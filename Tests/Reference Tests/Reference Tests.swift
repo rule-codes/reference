@@ -45,6 +45,8 @@ extension `Reference Tests`.`Reference wrappers preserve weak and unowned value 
 
     @Test func `unchecked sendability wraps`() {
 
+        // swift-linter:disable:next unchecked call site
+        // REASON: this test exercises `Reference.Sendability.Unchecked.init(__unchecked:)` itself.
         let wrapped = Reference.Sendability.Unchecked(__unchecked: 42)
         #expect(wrapped.value == 42)
     }
@@ -81,6 +83,8 @@ extension `Reference Tests` {
         @Test
         func `unchecked sendability can transfer a noncopyable value`() async {
             struct Payload: ~Copyable { let value: Int }
+            // swift-linter:disable:next unchecked call site
+            // REASON: this test exercises `Reference.Sendability.Unchecked.init(__unchecked:)` itself.
             let wrapped = Reference.Sendability.Unchecked(__unchecked: Payload(value: 42))
             func receive(_ value: consuming sending Reference.Sendability.Unchecked<Payload>) async -> Int {
                 value.value.value
