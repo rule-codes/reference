@@ -1,0 +1,39 @@
+#if (os(macOS) || os(Linux)) && !DEBUG
+    import Benchmark
+    import Reference
+    import Testing
+
+    extension Allocations {
+        final class Object: Sendable {}
+
+        static let object = Object()
+
+        @Test
+        func `Reference.Unowned.init(_:)`() {
+            Self.record("Reference.Unowned.init(_:)", expected: 0) {
+                Benchmark.consume(Reference.Unowned(Self.object))
+            }
+        }
+
+        @Test
+        func `Reference.Unowned.Sendable.Checked.init(_:)`() {
+            Self.record("Reference.Unowned.Sendable.Checked.init(_:)", expected: 0) {
+                Benchmark.consume(Reference.Unowned<Object>.Sendable.Checked(Self.object))
+            }
+        }
+
+        @Test
+        func `Reference.Unowned.Sendable.Unchecked.init(_:)`() {
+            Self.record("Reference.Unowned.Sendable.Unchecked.init(_:)", expected: 0) {
+                Benchmark.consume(Reference.Unowned<Object>.Sendable.Unchecked(Self.object))
+            }
+        }
+
+        @Test
+        func `Reference.Weak.init(_:)`() {
+            Self.record("Reference.Weak.init(_:)", expected: 0) {
+                Benchmark.consume(Reference.Weak(Self.object))
+            }
+        }
+    }
+#endif
