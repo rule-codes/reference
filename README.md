@@ -1,6 +1,6 @@
 # reference
 
-Use this package to hold a class instance without keeping it alive, for example a back-pointer to a parent or delegate, or to carry a value across a concurrency boundary through an explicit, greppable assertion of sendability. Start from `Reference.Weak<Object>` when the object may legitimately disappear, `Reference.Unowned<Object>` when another owner is guaranteed to outlive the reference, and `Reference.Unowned.Sendable.Checked` or `Reference.Unowned.Sendable.Unchecked` when that unowned reference must cross isolation. To own a value, or to move ownership across a boundary, use the sibling package swift-ownership instead.
+Use this package to hold a class instance without keeping it alive, for example a back-pointer to a parent or delegate, or to carry a value across a concurrency boundary through an explicit, greppable assertion of sendability. Start from `Reference.Weak<Object>` when the object may legitimately disappear, `Reference.Unowned<Object>` when another owner is guaranteed to outlive the reference, and `Reference.Unowned.Sendable.Checked` or `Reference.Unowned.Sendable.Unchecked` when that unowned reference must cross isolation. To own a value, or to move ownership across a boundary, use the sibling package ownership instead.
 
 ## Laws
 
