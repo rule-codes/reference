@@ -1,6 +1,8 @@
 #if !hasFeature(Embedded)
     extension Reference {
 
+        @frozen
+
         public struct Unowned<Object: AnyObject> {
 
             public unowned let value: Object

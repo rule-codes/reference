@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Reference", targets: ["Reference"])
+        .library(name: "Reference", targets: ["Reference"]),
+        .library(name: "Reference Test Support", targets: ["Reference Test Support"]),
     ],
     dependencies: [],
     targets: [
@@ -21,10 +22,18 @@ let package = Package(
             dependencies: [],
             path: "Sources/Reference"
         ),
+        .target(
+            name: "Reference Test Support",
+            dependencies: [
+                .target(name: "Reference")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Reference Tests",
             dependencies: [
-                .target(name: "Reference")
+                .target(name: "Reference"),
+                .target(name: "Reference Test Support"),
             ],
             path: "Tests/Reference Tests"
         ),
