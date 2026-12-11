@@ -54,6 +54,7 @@ extension Reference {
             let owner = make()
             defer { _fixLifetime(owner) }
             return Reference.Weak<Object>(owner).value === owner
+                && Reference.Weak<Object>(nil).value == nil
                 && Reference.Unowned<Object>(owner).value === owner
                 && Reference.Unowned<Object>.Sendable.Checked(owner).value === owner
                 && Reference.Unowned<Object>.Sendable.Unchecked(owner).value === owner
