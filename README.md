@@ -1,6 +1,6 @@
 # reference
 
-Use this package to hold a class instance without keeping it alive, for example a back-pointer to a parent or delegate, or to carry a value across a concurrency boundary through an explicit, greppable assertion of sendability.
+Use this package to hold a class instance without keeping it alive, for example a back-pointer to a parent or delegate: weak, unowned, and unowned across a concurrency boundary.
 
 Class: atom.
 
@@ -22,13 +22,15 @@ Class: atom.
 ### Reference
 
 - `Reference` (enum)
-- `Reference.Sendability` (enum)
-- `Reference.Sendability.Unchecked` (struct)
 - `Reference.Unowned` (struct)
 - `Reference.Unowned.Sendable` (enum)
 - `Reference.Unowned.Sendable.Checked` (struct)
 - `Reference.Unowned.Sendable.Unchecked` (struct)
 - `Reference.Weak` (struct)
+
+### Reference_Test_Support
+
+- `Reference.Laws` (enum)
 
 ## Laws
 
