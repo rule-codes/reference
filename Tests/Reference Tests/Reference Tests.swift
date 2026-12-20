@@ -4,7 +4,7 @@ import Testing
 enum `Reference Tests` {}
 
 extension `Reference Tests` {
-    @Suite
+    @Suite(.timeLimit(.minutes(1)))
     struct `Every reference keeps the laws of Reference` {}
 
     final class Node: Sendable {
