@@ -41,7 +41,7 @@ extension Reference {
                 alive = weak.value === owner
                 _fixLifetime(owner)
             }
-            let released = weak.value == nil && weak.value == nil
+            let released = weak.value == nil && weak.value == nil && Reference.Unowned<Object>(weak) == nil
             let replacement = make()
             weak.value = replacement
             let assigned = weak.value === replacement
@@ -53,7 +53,11 @@ extension Reference {
         public static func identity<Object: AnyObject & Sendable>(_ make: () -> Object) -> Bool {
             let owner = make()
             defer { _fixLifetime(owner) }
+            let unowned = Reference.Unowned<Object>(owner)
             return Reference.Weak<Object>(owner).value === owner
+                && Reference.Unowned<Object>(Reference.Weak<Object>(owner))?.value === owner
+                && Reference.Unowned<Object>.Sendable.Checked(unowned).value === owner
+                && Reference.Unowned<Object>.Sendable.Unchecked(unowned).value === owner
                 && Reference.Weak<Object>(nil).value == nil
                 && Reference.Unowned<Object>(owner).value === owner
                 && Reference.Unowned<Object>.Sendable.Checked(owner).value === owner

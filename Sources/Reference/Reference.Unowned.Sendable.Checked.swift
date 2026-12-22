@@ -13,4 +13,10 @@
             }
         }
     }
+    extension Reference.Unowned.Sendable.Checked {
+        @inlinable
+        public init(_ reference: Reference.Unowned<Object>) {
+            self.init(reference.value)
+        }
+    }
 #endif

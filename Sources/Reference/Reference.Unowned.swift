@@ -13,4 +13,12 @@
             }
         }
     }
+
+    extension Reference.Unowned {
+        @inlinable
+        public init?(_ reference: Reference.Weak<Object>) where Object: Swift::Sendable {
+            guard let value = reference.value else { return nil }
+            self.init(value)
+        }
+    }
 #endif
