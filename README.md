@@ -4,6 +4,14 @@ Use this package to hold a class instance without keeping it alive, for example 
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/reference", branch: "main")`
+- `.product(name: "Reference", package: "reference")`
+- `.product(name: "Reference Test Support", package: "reference")`
+
 ## Products
 
 - `Reference` (library)
