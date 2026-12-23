@@ -3,7 +3,7 @@
 
         @frozen
 
-        public struct Weak<Object: AnyObject>: Sendable where Object: Sendable {
+        public struct Weak<Object: AnyObject> where Object: Sendable {
 
             public weak var value: Object?
 

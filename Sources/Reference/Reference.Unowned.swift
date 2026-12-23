@@ -21,4 +21,6 @@
             self.init(value)
         }
     }
+
+    extension Reference.Unowned: Swift::Sendable where Object: Swift::Sendable {}
 #endif
