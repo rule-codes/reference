@@ -30,6 +30,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Reference
 
 - `Reference` (enum)
+- `Reference.Atomic` (struct)
 - `Reference.Unowned` (struct)
 - `Reference.Unowned.Sendable` (enum)
 - `Reference.Unowned.Sendable.Checked` (struct)
