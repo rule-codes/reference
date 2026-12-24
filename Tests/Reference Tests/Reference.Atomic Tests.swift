@@ -50,6 +50,17 @@
         }
 
         @Test
+        func `holds an instance of a class that is not Sendable`() {
+            final class Count { var value = 1 }
+            let count = Count()
+            let cell = Reference.Atomic(count)
+            #expect(cell.load() === count)
+            let any = Reference.Atomic<AnyObject>(count)
+            #expect(any.exchange(nil) === count)
+            #expect(any.load() == nil)
+        }
+
+        @Test
         func `holds the same instance stored again over itself`() {
             let ledger = Ledger()
             do {

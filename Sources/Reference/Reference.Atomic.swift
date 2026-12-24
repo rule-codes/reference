@@ -6,7 +6,7 @@
         // SAFETY: Open borrows of an instance equal the count beside its address plus the borrows that a swap took
         // over and that are not yet settled. A writer retains once for each of those before it swaps, so a reader
         // that has not retained yet finds the instance alive: the cell holds it, or such a reference does.
-        public struct Atomic<Object: AnyObject & Sendable>: ~Copyable, Sendable {
+        public struct Atomic<Object: AnyObject>: ~Copyable {
             @usableFromInline
             let pair: Synchronization.Atomic<WordPair>
 
@@ -21,6 +21,8 @@
             }
         }
     }
+
+    extension Reference.Atomic: Sendable where Object: Sendable {}
 
     extension Reference.Atomic {
         @inlinable
