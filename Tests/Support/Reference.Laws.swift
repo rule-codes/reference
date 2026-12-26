@@ -2,7 +2,6 @@ public import Reference
 
 extension Reference {
 
-    @frozen
     public enum Laws {}
 }
 
