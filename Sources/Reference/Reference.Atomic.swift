@@ -52,17 +52,18 @@
             _ value: Object?,
             expecting expected: Object?
         ) -> (exchanged: Bool, original: Object?) {
-            defer { _fixLifetime(expected) }
-            let wanted = Self.address(expected)
             let replacement = Self.retained(value)
-            while true {
-                let present = borrow()
-                guard present == wanted else {
-                    if present != 0 { settle(present) }
-                    _ = Self.consumed(replacement)
-                    return (false, Self.consumed(present))
+            return withExtendedLifetime(expected) {
+                let wanted = Self.unretained(expected)
+                while true {
+                    let present = borrow()
+                    guard present == wanted else {
+                        if present != 0 { settle(present) }
+                        _ = Self.consumed(replacement)
+                        return (false, Self.consumed(present))
+                    }
+                    if swap(present, for: replacement) { return (true, Self.consumed(present)) }
                 }
-                if swap(present, for: replacement) { return (true, Self.consumed(present)) }
             }
         }
     }
@@ -142,33 +143,41 @@
 
     extension Reference.Atomic {
         @inlinable
-        static func address(_ value: Object?) -> UInt {
-            guard let value else { return 0 }
-            return UInt(bitPattern: unsafe Unmanaged.passUnretained(value).toOpaque())
+        static func address(_ reference: Unmanaged<Object>) -> UInt {
+            UInt(bitPattern: unsafe reference.toOpaque())
+        }
+
+        @inlinable
+        static func reference(_ address: UInt) -> Unmanaged<Object>? {
+            guard let pointer = unsafe UnsafeRawPointer(bitPattern: address) else { return nil }
+            return unsafe Unmanaged.fromOpaque(pointer)
         }
 
         @inlinable
         static func retained(_ value: Object?) -> UInt {
             guard let value else { return 0 }
-            return UInt(bitPattern: unsafe Unmanaged.passRetained(value).toOpaque())
+            return unsafe address(Unmanaged.passRetained(value))
+        }
+
+        @inlinable
+        static func unretained(_ value: Object?) -> UInt {
+            guard let value else { return 0 }
+            return unsafe address(Unmanaged.passUnretained(value))
         }
 
         @inlinable
         static func retain(_ address: UInt) {
-            guard let pointer = unsafe UnsafeRawPointer(bitPattern: address) else { return }
-            _ = unsafe Unmanaged<Object>.fromOpaque(pointer).retain()
+            _ = unsafe reference(address)?.retain()
         }
 
         @inlinable
         static func release(_ address: UInt) {
-            guard let pointer = unsafe UnsafeRawPointer(bitPattern: address) else { return }
-            unsafe Unmanaged<Object>.fromOpaque(pointer).release()
+            unsafe reference(address)?.release()
         }
 
         @inlinable
         static func consumed(_ address: UInt) -> Object? {
-            guard let pointer = unsafe UnsafeRawPointer(bitPattern: address) else { return nil }
-            return unsafe Unmanaged<Object>.fromOpaque(pointer).takeRetainedValue()
+            unsafe reference(address)?.takeRetainedValue()
         }
     }
 #endif

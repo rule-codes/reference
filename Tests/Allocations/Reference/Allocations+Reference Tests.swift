@@ -16,20 +16,6 @@
         }
 
         @Test
-        func `Reference.Unowned.Sendable.Checked.init(_:)`() {
-            Self.record("Reference.Unowned.Sendable.Checked.init(_:)", expected: 0) {
-                Benchmark.consume(Reference.Unowned<Object>.Sendable.Checked(Self.object))
-            }
-        }
-
-        @Test
-        func `Reference.Unowned.Sendable.Unchecked.init(_:)`() {
-            Self.record("Reference.Unowned.Sendable.Unchecked.init(_:)", expected: 0) {
-                Benchmark.consume(Reference.Unowned<Object>.Sendable.Unchecked(Self.object))
-            }
-        }
-
-        @Test
         func `Reference.Weak.init(_:)`() {
             Self.record("Reference.Weak.init(_:)", expected: 0) {
                 Benchmark.consume(Reference.Weak(Self.object))
@@ -44,18 +30,42 @@
         }
 
         @Test
-        func `Reference.Unowned.Sendable.Checked.init(_: Reference.Unowned<Object>)`() {
-            let unowned = Reference.Unowned(Self.object)
-            Self.record("Reference.Unowned.Sendable.Checked.init(_: Reference.Unowned<Object>)", expected: 0) {
-                Benchmark.consume(Reference.Unowned<Object>.Sendable.Checked(unowned))
+        func `Reference.Atomic.init(_:)`() {
+            Self.record("Reference.Atomic.init(_:)", expected: 0) {
+                let cell = Reference.Atomic(Self.object)
+                Benchmark.consume(cell.load())
             }
         }
 
         @Test
-        func `Reference.Unowned.Sendable.Unchecked.init(_: Reference.Unowned<Object>)`() {
-            let unowned = Reference.Unowned(Self.object)
-            Self.record("Reference.Unowned.Sendable.Unchecked.init(_: Reference.Unowned<Object>)", expected: 0) {
-                Benchmark.consume(Reference.Unowned<Object>.Sendable.Unchecked(unowned))
+        func `Reference.Atomic.load()`() {
+            let cell = Reference.Atomic(Self.object)
+            Self.record("Reference.Atomic.load()", expected: 0) {
+                Benchmark.consume(cell.load())
+            }
+        }
+
+        @Test
+        func `Reference.Atomic.store(_:)`() {
+            let cell = Reference.Atomic(Self.object)
+            Self.record("Reference.Atomic.store(_:)", expected: 0) {
+                Benchmark.consume(cell.store(Self.object))
+            }
+        }
+
+        @Test
+        func `Reference.Atomic.exchange(_:)`() {
+            let cell = Reference.Atomic(Self.object)
+            Self.record("Reference.Atomic.exchange(_:)", expected: 0) {
+                Benchmark.consume(cell.exchange(Self.object))
+            }
+        }
+
+        @Test
+        func `Reference.Atomic.exchange(_:expecting:)`() {
+            let cell = Reference.Atomic(Self.object)
+            Self.record("Reference.Atomic.exchange(_:expecting:)", expected: 0) {
+                Benchmark.consume(cell.exchange(Self.object, expecting: Self.object).original)
             }
         }
     }

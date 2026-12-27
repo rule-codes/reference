@@ -11,15 +11,10 @@ extension `Reference Tests` {
         let id: Int
         init(id: Int) { self.id = id }
     }
-
-    final class Counter {
-        var count = 0
-    }
 }
 
 extension `Reference Tests`.`Every reference keeps the laws of Reference` {
     typealias Node = `Reference Tests`.Node
-    typealias Counter = `Reference Tests`.Counter
 
     @Test
     func `no wrapper retains its object`() {
@@ -39,7 +34,6 @@ extension `Reference Tests`.`Every reference keeps the laws of Reference` {
     @Test
     func `sendable unowned references cross tasks while a strong owner remains alive`() async {
         #expect(await Reference.Laws.transfer { Node(id: 4) })
-        #expect(await Reference.Laws.transfer(unchecked: { Counter() }))
     }
 
     @Test

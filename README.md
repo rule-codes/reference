@@ -32,9 +32,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Reference` (enum)
 - `Reference.Atomic` (struct)
 - `Reference.Unowned` (struct)
-- `Reference.Unowned.Sendable` (enum)
-- `Reference.Unowned.Sendable.Checked` (struct)
-- `Reference.Unowned.Sendable.Unchecked` (struct)
 - `Reference.Weak` (struct)
 
 ### Reference_Test_Support
@@ -47,4 +44,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Reference.Laws.release(_:)`
 - `Reference.Laws.retention(_:)`
 - `Reference.Laws.transfer(_:)`
-- `Reference.Laws.transfer(unchecked:)`
