@@ -9,8 +9,8 @@
         static let object = Object()
 
         @Test
-        func `Reference.Unowned.init(_:)`() {
-            Self.record("Reference.Unowned.init(_:)", expected: 0) {
+        func `Reference.Unowned.init(_: Object)`() {
+            Self.record("Reference.Unowned.init(_: Object)", expected: 0) {
                 Benchmark.consume(Reference.Unowned(Self.object))
             }
         }
