@@ -1,44 +1,9 @@
 [
   {
-    "place": "Sources/Reference/Reference.Atomic.swift exchange unseen",
-    "digest": "ec9eb4b954ca458a-d1b22bc0b23f8e93",
-    "claim": "safe",
-    "reason": "The function runs its closure and keeps `expected` alive until it ends; it takes every value, `nil` included, and the closure in `exchange` throws nothing.",
-    "writer": 9717
-  },
-  {
     "place": "Sources/Reference/Reference.Atomic.swift borrow arithmetic",
     "digest": "db219fba902aece7-4e876aef7f05904a",
     "claim": "safe",
     "reason": "`borrow` alone adds to the count, by 1, and the same call of `load` or `exchange` takes it back in `settle` or moves it out in `swap`, which writes 0. So the count is at most the number of threads inside those calls, and memory ends long before `UInt.max` threads.",
-    "writer": 9717
-  },
-  {
-    "place": "Sources/Reference/Reference.Atomic.swift address unseen",
-    "digest": "306218d9554f2f2d-c0a765e4cc00bb89",
-    "claim": "safe",
-    "reason": "The conversion reads the address of the reference and touches no object. `retained` and `unretained` make each `Unmanaged` handed to `address` from an instance that is not `nil`.",
-    "writer": 9717
-  },
-  {
-    "place": "Sources/Reference/Reference.Atomic.swift reference unseen",
-    "digest": "36a312b1d33e8d1b-629eb25e55f2512a",
-    "claim": "safe",
-    "reason": "The conversion only wraps the pointer. The guard in `reference` keeps out 0, and every other address in the cell was written by `address`, from an `Unmanaged` of the same `Object`.",
-    "writer": 9717
-  },
-  {
-    "place": "Sources/Reference/Reference.Atomic.swift retained unseen",
-    "digest": "304b815f07949a86-da127af2bb75d699",
-    "claim": "safe",
-    "reason": "The call takes any live instance; the guard in `retained` unwraps the strong parameter `value`, which is alive during the call.",
-    "writer": 9717
-  },
-  {
-    "place": "Sources/Reference/Reference.Atomic.swift unretained unseen",
-    "digest": "d00584fbbd7f1c98-c9c596a0b125f068",
-    "claim": "safe",
-    "reason": "The call takes any live instance; the guard in `unretained` unwraps the strong parameter `value`, which is alive during the call.",
     "writer": 9717
   },
   {
