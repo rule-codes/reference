@@ -1,10 +1,11 @@
 import Reference_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Reference Tests` {}
 
 extension `Reference Tests` {
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Every reference keeps the laws of Reference` {}
 
     final class Node: Sendable {
